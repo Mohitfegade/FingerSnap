@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FingerSnap — One event. Every perspective.</title>
+    <meta
+      name="description"
+      content="Collect photos and videos from every guest with a single QR code. No app downloads. No complicated sign-ups. Just memories."
+    />
+    <meta name="theme-color" content="#6C47FF" />
+    <meta property="og:title" content="FingerSnap — One event. Every perspective." />
+    <meta
+      property="og:description"
+      content="Collaborative event photo and video sharing powered by a single QR code. Guests join in seconds and explore every perspective in one clean gallery."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FingerSnap" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FingerSnap — One event. Every perspective." />
+    <meta
+      name="twitter:description"
+      content="Collect photos and videos from every guest with a single QR code. No app downloads required."
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('fingersnap-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : (prefersDark ? 'dark' : 'light');
+          if (resolved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.dataset.theme = resolved;
+        } catch (e) {
+          // Ignore storage access errors
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
