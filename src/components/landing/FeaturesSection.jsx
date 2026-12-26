@@ -61,7 +61,7 @@ function FeatureVisual({ type }) {
               <ImagePlus className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="mt-2.5 text-sm font-medium text-ink">Choose photos or videos</p>
-            <p className="mt-0.5 text-xs text-ink-tertiary">Saved locally in the demo gallery</p>
+            <p className="mt-0.5 text-xs text-ink-tertiary">Cloud uploads on live albums · local in demo</p>
           </div>
           <div className="mt-4 flex items-center gap-2.5 rounded-lg border border-line bg-bg-secondary px-3 py-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
@@ -110,6 +110,49 @@ function FeatureVisual({ type }) {
               loading="lazy"
             />
           </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'moderation') {
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-bg-secondary p-6 sm:p-8">
+        <div className="mx-auto max-w-sm space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-subtle)]">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <div>
+              <p className="font-[var(--font-heading)] text-sm font-bold text-ink">
+                Submission review
+              </p>
+              <p className="text-xs text-ink-secondary">Approve or reject before showing</p>
+            </div>
+            <Badge variant="primary">Organiser</Badge>
+          </div>
+          {[
+            { src: IMAGES.rooftopAcoustic, alt: 'Guitarist at sunset', label: 'Awaiting review', approved: false },
+            { src: IMAGES.weddingHaldi1, alt: 'Marigold petals thrown', label: 'Approved', approved: true },
+          ].map((row) => (
+            <div
+              key={row.alt}
+              className="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg-secondary p-2.5"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <img
+                  src={row.src}
+                  alt={row.alt}
+                  className="h-11 w-11 shrink-0 rounded-lg object-cover"
+                  loading="lazy"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-ink">Guest upload</p>
+                  <p className="truncate text-[11px] text-ink-secondary">{row.label}</p>
+                </div>
+              </div>
+              <Badge variant={row.approved ? 'success' : 'warning'} className="shrink-0">
+                {row.approved ? 'Live' : 'Pending'}
+              </Badge>
+            </div>
+          ))}
         </div>
       </div>
     )
@@ -165,8 +208,8 @@ export function FeaturesSection() {
               Focused on photography, speed, and calm discovery.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-              No social feeds, chat threads, or follower counts. We clearly distinguish what you
-              can try in the demo today from planned launch tools.
+              No social feeds, chat threads, or follower counts. Everything below clearly separates
+              live capabilities from features not yet available.
             </p>
           </div>
           <Link
@@ -218,20 +261,21 @@ export function FeaturesSection() {
           })}
         </div>
 
-        {/* Upcoming organiser features — cleanly labeled Planned */}
+        {/* Not-yet-built organiser & gallery features — honestly labeled */}
         <div className="mt-20 border-t border-line pt-14">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-[var(--font-heading)] text-xl font-bold text-ink">
-                Coming next for event organisers
+                Still in development
               </h3>
               <p className="mt-1 text-sm text-ink-secondary">
-                On the roadmap for Module 02+ backend and organiser dashboard releases.
+                Planned additions beyond today&apos;s live event albums, QR sharing, guest uploads,
+                and moderation.
               </p>
             </div>
             <Badge variant="neutral" className="w-fit">
               <Clock3 className="h-3 w-3" aria-hidden="true" />
-              Planned for launch
+              Not yet available
             </Badge>
           </div>
 

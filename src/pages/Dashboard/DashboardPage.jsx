@@ -361,7 +361,8 @@ export function DashboardPage() {
                   </div>
                 </div>
                 <p className="text-xs leading-relaxed text-ink-secondary sm:max-w-xs sm:text-right">
-                  Publishing unlocks in Module 04. Until then, drafts stay private to your account.
+                  Drafts stay private to your account until you publish and share your event link or
+                  QR code.
                 </p>
               </section>
             ) : (

@@ -32,12 +32,13 @@ export function PricingSection({ standalone = false }) {
           </p>
         </div>
 
-        {/* Transparent experimental launch notice */}
+        {/* Transparent billing status notice */}
         <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-xs leading-relaxed text-ink-secondary sm:items-center sm:text-sm">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
           <span>
-            These are proposed launch plans for initial rollout. Online payments are not enabled
-            yet — selecting a plan starts a private organiser event draft.
+            The Free plan (30 photos, 0 videos) is live today. Online checkout and paid plan
+            upgrades are not yet available — selecting a plan starts event setup under the Free
+            plan.
           </span>
         </div>
 
@@ -95,9 +96,8 @@ export function PricingSection({ standalone = false }) {
         </div>
 
         <p className="mt-8 text-xs leading-relaxed text-ink-tertiary">
-          Future recurring subscriptions for wedding photographers and event agencies are on the
-          product roadmap. Prices and quotas remain configurable from a single pricing file before
-          launch.
+          Paid one-time event upgrades and recurring studio subscriptions are not yet available.
+          Proposed prices and quotas may be adjusted before paid checkout opens.
         </p>
       </Container>
     </section>

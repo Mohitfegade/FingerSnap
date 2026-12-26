@@ -108,6 +108,9 @@ export function mapAuthError(error, fallback = 'Something went wrong. Please try
   if (rawCode === '42501' || rawMessage.includes('row-level security') || rawMessage.includes('permission denied')) {
     return 'You do not have permission to perform this action with the current account.'
   }
+  if (rawCode === '42702' || rawMessage.includes('column reference') || rawMessage.includes('ambiguous')) {
+    return 'We could not finish saving this item right now. Please try again in a moment.'
+  }
   if (rawMessage.includes('failed to fetch') || rawMessage.includes('networkerror') || rawMessage.includes('fetch failed')) {
     return 'Could not reach Supabase right now. Check your connection and project URL configuration.'
   }

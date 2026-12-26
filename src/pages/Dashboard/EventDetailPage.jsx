@@ -83,7 +83,8 @@ const PERMISSION_ROWS = [
   {
     key: 'allow_uploads',
     label: 'Guest uploads',
-    description: 'Guests will be able to contribute photos and videos.',
+    description:
+      'Guests can upload photos and permitted videos without an account (Free plan: 30 photos, 0 videos).',
   },
   {
     key: 'allow_downloads',
@@ -93,7 +94,7 @@ const PERMISSION_ROWS = [
   {
     key: 'allow_likes',
     label: 'Photo likes',
-    description: 'Guests can react to favourite moments in the gallery.',
+    description: 'Saved for when likes and favourites become available on live albums.',
   },
   {
     key: 'require_approval',
@@ -917,8 +918,8 @@ export function EventDetailPage() {
 
             <p className="mt-4 border-t border-line pt-3 text-xs text-ink-tertiary">
               {isPublished
-                ? 'Production guest photo and video uploading launches in upcoming modules. Your saved preferences apply automatically as media features roll out.'
-                : 'These preferences are saved with your event and apply when publishing and guest media features are active.'}
+                ? 'Upload, download, and approval rules apply immediately on your live event page (Free plan: 30 photos, 0 videos). Likes and favourites are not yet active on live albums.'
+                : 'These preferences are saved with your event and apply once you publish your live gallery.'}
             </p>
           </section>
         </div>
@@ -1177,8 +1178,8 @@ export function EventDetailPage() {
                   <div className="space-y-2 text-xs leading-relaxed text-ink-secondary">
                     <p className="text-sm font-bold text-ink">Manage availability</p>
                     <p>
-                      Your event page is live now. Production guest photo and video uploading
-                      launches in upcoming modules.
+                      Your event page is live now. Guests can join without an account and upload
+                      according to your settings and plan limits.
                     </p>
                   </div>
                 </div>

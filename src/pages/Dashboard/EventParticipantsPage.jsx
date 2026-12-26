@@ -809,7 +809,7 @@ export function EventParticipantsPage() {
           <ul className="space-y-2 rounded-xl border border-line bg-bg-secondary px-4 py-3 text-xs leading-relaxed text-ink-secondary">
             <li>This restricts participation for this event only and does not affect other events.</li>
             <li>
-              Future media ownership relationships are preserved; you can restore this participant
+              Existing upload ownership records are preserved, and you can restore this participant
               at any time.
             </li>
           </ul>

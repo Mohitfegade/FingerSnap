@@ -14,9 +14,9 @@ export const CORE_FEATURES = [
     id: 'qr-sharing',
     title: 'Instant QR sharing',
     description:
-      'Every event gets a dedicated QR code and short album link. Print it on table cards, project it on stage, or share it in an invite — guests scan and land straight inside the gallery.',
-    status: 'demo',
-    statusLabel: 'Available in demo',
+      'Every published event gets a dedicated link, scannable QR code, and printable A4 poster. Place it on table cards, project it on stage, or share it in an invite — guests scan and land straight inside the album.',
+    status: 'live',
+    statusLabel: 'Live now',
     icon: QrCode,
     visual: 'qr',
   },
@@ -24,69 +24,69 @@ export const CORE_FEATURES = [
     id: 'no-registration',
     title: 'No mandatory guest registration',
     description:
-      'Nobody wants to create an account or verify an email just to upload three photos from a friend’s wedding. Guests open the link, optionally enter their name, and contribute in seconds.',
-    status: 'demo',
-    statusLabel: 'Available in demo',
+      'Nobody wants to create an account or verify an email just to upload three photos from a friend’s wedding. Guests open the link, optionally enter their name, and join in seconds.',
+    status: 'live',
+    statusLabel: 'Live now',
     icon: Smartphone,
     visual: 'upload-flow',
   },
   {
     id: 'collaborative-albums',
-    title: 'Collaborative photo and video albums',
+    title: 'Collaborative cloud albums',
     description:
-      'Collect photographs and video clips from every attendee in one chronological and masonry gallery instead of scattered WhatsApp forwards and expiring drive links.',
-    status: 'demo',
-    statusLabel: 'Available in demo',
+      'Collect photos and permitted video clips from every attendee in one shared gallery (Free plan: 30 photos, 0 videos) instead of scattered WhatsApp forwards and expiring drive links.',
+    status: 'live',
+    statusLabel: 'Live now',
     icon: Images,
     visual: 'collage',
   },
   {
-    id: 'like-discover',
-    title: 'Like and discover favourite moments',
+    id: 'moderation',
+    title: 'Organiser moderation',
     description:
-      'Guests tap to like standout frames, filter by Photos, Videos, or Favourites, and surface the most-loved shots instantly without social clutter or follower feeds.',
-    status: 'demo',
-    statusLabel: 'Available in demo',
-    icon: Heart,
-    visual: 'likes',
+      'Hold new guest uploads for approval before they go public, and approve, reject, or remove submissions from your event Media dashboard. Guests can track their status under My uploads.',
+    status: 'live',
+    statusLabel: 'Live now',
+    icon: ShieldCheck,
+    visual: 'moderation',
   },
 ]
 
 export const UPCOMING_FEATURES = [
+  {
+    id: 'like-discover',
+    title: 'Likes and favourites on live albums',
+    description:
+      'Try liking photos and filtering by Favourites inside the Sunset Sessions demo today. Production likes and favourites are not yet available on live event albums.',
+    status: 'planned',
+    statusLabel: 'Demo preview only',
+    icon: Heart,
+  },
   {
     id: 'live-slideshow',
     title: 'Live event slideshow',
     description:
       'Project new guest photos onto venue TVs or stage screens in real time as memories arrive throughout the evening.',
     status: 'planned',
-    statusLabel: 'Planned for launch',
+    statusLabel: 'Not yet available',
     icon: MonitorPlay,
   },
   {
     id: 'private-galleries',
-    title: 'Private and controlled galleries',
+    title: 'Passcode & approval-to-join access',
     description:
-      'Choose link-and-QR access, passcode protection, or approval-before-publish so only invited guests see your event.',
+      'Live events support link-and-QR access today. Optional passcode gates and approval-before-joining privacy modes are not yet available.',
     status: 'planned',
-    statusLabel: 'Planned for launch',
+    statusLabel: 'Not yet available',
     icon: Lock,
   },
   {
     id: 'bulk-download',
-    title: 'Bulk album downloads',
+    title: 'Bulk ZIP downloads',
     description:
-      'Organisers can export the entire event gallery in a single organised ZIP archive without clicking files one by one.',
+      'Individual downloads work on live albums today when enabled by the organiser. One-click bulk ZIP archive exports are not yet available.',
     status: 'planned',
-    statusLabel: 'Planned for launch',
+    statusLabel: 'Not yet available',
     icon: Download,
-  },
-  {
-    id: 'moderation',
-    title: 'Organiser moderation',
-    description:
-      'Review, hide, or remove uploads before they appear in the shared gallery or venue slideshow with simple one-tap controls.',
-    status: 'planned',
-    statusLabel: 'Planned for launch',
-    icon: ShieldCheck,
   },
 ]

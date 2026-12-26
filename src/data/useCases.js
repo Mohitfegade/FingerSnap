@@ -10,7 +10,7 @@ export const USE_CASES = [
     example: 'Place printed QR cards on dining tables and near the welcome board so relatives never miss a photo.',
     image: IMAGES.weddingHaldi1,
     alt: 'Joyful Indian wedding haldi ceremony with yellow marigold petals in the air',
-    ctaLabel: 'Plan a wedding draft',
+    ctaLabel: 'Create a wedding event',
   },
   {
     id: 'birthday',
@@ -21,7 +21,7 @@ export const USE_CASES = [
     example: 'Share the album QR code at the entrance or include it in your digital invitation.',
     image: IMAGES.rooftopCheers2,
     alt: 'Friends clinking drinks under warm rooftop fairy lights at dusk',
-    ctaLabel: 'Plan a birthday draft',
+    ctaLabel: 'Create a birthday event',
   },
   {
     id: 'hackathon',
@@ -32,7 +32,7 @@ export const USE_CASES = [
     example: 'Show the QR code on opening slides and booth standees so every table contributes.',
     image: IMAGES.hackathonTeam,
     alt: 'Developers collaborating intensely over laptops at a wooden studio table',
-    ctaLabel: 'Plan a hackathon draft',
+    ctaLabel: 'Create a hackathon event',
   },
   {
     id: 'college-festival',
@@ -43,7 +43,7 @@ export const USE_CASES = [
     example: 'Print venue posters linking to one shared event album for the entire cultural weekend.',
     image: IMAGES.collegeFest1,
     alt: 'Indian college friends smiling for a group selfie under campus festival fairy lights',
-    ctaLabel: 'Plan a festival draft',
+    ctaLabel: 'Create a festival event',
   },
   {
     id: 'corporate',
@@ -54,7 +54,7 @@ export const USE_CASES = [
     example: 'Pin the event QR code on reception screens and agenda booklets for effortless uploads.',
     image: IMAGES.sunsetCover,
     alt: 'Team gathered warmly around wooden tables on a sunset rooftop terrace',
-    ctaLabel: 'Plan a corporate draft',
+    ctaLabel: 'Create a corporate event',
   },
   {
     id: 'conference',
@@ -65,7 +65,7 @@ export const USE_CASES = [
     example: 'Display the QR code between keynote transitions so attendees contribute in real time.',
     image: IMAGES.conferenceKeynote,
     alt: 'Speaker presenting thoughtfully on a dark minimalist auditorium stage',
-    ctaLabel: 'Plan a conference draft',
+    ctaLabel: 'Create a conference event',
   },
   {
     id: 'trip',
@@ -76,7 +76,7 @@ export const USE_CASES = [
     example: 'Save the event link in your trip group once and keep adding photos from every stop.',
     image: IMAGES.travelRoadtrip2,
     alt: 'Four friends laughing at a misty Western Ghats hill viewpoint at sunrise',
-    ctaLabel: 'Plan a trip draft',
+    ctaLabel: 'Create a trip event',
   },
   {
     id: 'concert',
@@ -87,6 +87,6 @@ export const USE_CASES = [
     example: 'Display a discreet QR card at the merch desk or bar counter before the final set.',
     image: IMAGES.rooftopAcoustic,
     alt: 'Indie acoustic guitarist performing on an outdoor rooftop terrace at sunset',
-    ctaLabel: 'Plan a concert draft',
+    ctaLabel: 'Create a concert event',
   },
 ]

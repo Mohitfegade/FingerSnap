@@ -83,7 +83,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Log in to manage your event drafts and organiser settings."
+      subtitle="Log in to manage your events, QR codes, and guest galleries."
       image={IMAGES.sunsetCover}
       imageAlt="Guests relaxing on a golden hour Pune rooftop terrace under warm string lights"
       footer={

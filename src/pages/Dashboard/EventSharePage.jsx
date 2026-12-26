@@ -519,8 +519,8 @@ export function EventSharePage() {
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
             “{event.title}” is currently <span className="font-medium text-ink">{statusMeta.label.toLowerCase()}</span>.
-            Production sharing links, scannable QR codes, and printable A4 posters are enabled only
-            once an event is published.
+            Sharing links, scannable QR codes, and printable A4 posters are enabled once an event is
+            published.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

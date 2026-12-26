@@ -14,8 +14,8 @@ export const EVENT_TYPES = [
 
 export const PRIVACY_MODES = [
   { value: 'link_and_qr', label: 'Link & QR code only (default)' },
-  { value: 'passcode', label: 'Passcode protected (future publishing)' },
-  { value: 'approval_required', label: 'Approval required (future publishing)' },
+  { value: 'passcode', label: 'Passcode protected (not yet available)' },
+  { value: 'approval_required', label: 'Approval required to join (not yet available)' },
 ]
 
 export function normalizeEventType(value = '') {

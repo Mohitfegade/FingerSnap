@@ -267,8 +267,8 @@ export function PublishConfirmModal({
               <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-3 text-xs text-ink-secondary">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <p className="leading-relaxed">
-                  Guests can open this live event page immediately after publishing. Production
-                  guest photo and video uploading launches in upcoming modules.
+                  Guests can join immediately with your link or QR code — no account needed. Guest
+                  uploads follow your event permissions and plan limits (Free: 30 photos, 0 videos).
                 </p>
               </div>
             </>

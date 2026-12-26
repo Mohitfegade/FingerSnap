@@ -51,7 +51,7 @@ export function DashboardEmptyState() {
           </div>
 
           <p className="mt-5 text-xs text-ink-tertiary">
-            Drafts save privately to your account until publishing opens in Module 04.
+            Drafts stay private to your account until you publish and share your link or QR code.
           </p>
         </div>
 

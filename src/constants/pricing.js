@@ -1,7 +1,7 @@
 /**
  * Central experimental launch pricing configuration (INR).
  * Modify values here to update Pricing section, Pricing page, and FAQ references.
- * Payments are NOT enabled in Module 01.
+ * Online payments and paid upgrades are not yet enabled.
  */
 export const CURRENCY = {
   code: 'INR',
@@ -16,14 +16,14 @@ export const PRICING_PLANS = [
     priceInr: 0,
     periodLabel: 'per event',
     summary: 'Ideal for small gatherings, house dinners, and trying FingerSnap.',
-    ctaLabel: 'Start free draft',
+    ctaLabel: 'Start free event',
     highlighted: false,
     features: [
-      '30 photos',
+      '30 photos (0 videos)',
       '2 days storage',
-      'QR code sharing',
+      'QR code & A4 poster sharing',
       'Guest uploads without account',
-      'Likes and favourites',
+      'Approval moderation',
     ],
   },
   {

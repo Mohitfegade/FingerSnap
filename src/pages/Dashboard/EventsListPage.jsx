@@ -182,7 +182,7 @@ export function EventsListPage() {
             ) : null}
           </div>
           <p className="mt-1.5 text-sm text-ink-secondary">
-            Manage event drafts, review setup progress, and keep preferences ready before launch.
+            Create events, publish live galleries, share QR codes, and manage guest uploads.
           </p>
         </div>
 
@@ -427,7 +427,7 @@ export function EventsListPage() {
             title={`No ${activeStatusLabel.toLowerCase()} events`}
             description={
               activeStatus === 'published'
-                ? 'Publishing is launching in a future module. Your saved events stay private as drafts until then.'
+                ? 'Publish a draft whenever you are ready to share its link, QR code, and guest album.'
                 : activeStatus === 'archived'
                   ? 'Archived events will appear here once you archive past events.'
                   : 'There are no events in this view right now.'

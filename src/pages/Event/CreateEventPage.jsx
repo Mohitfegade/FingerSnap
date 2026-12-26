@@ -79,15 +79,17 @@ const STEP_VALIDATION_FIELDS = {
 
 const PRIVACY_DESCRIPTIONS = {
   link_and_qr: 'Anyone with the private event link or QR code can open the gallery once live.',
-  passcode: 'Guests will enter an event passcode before viewing or contributing.',
-  approval_required: 'Guests wait for organiser approval before entering the event gallery.',
+  passcode: 'Not yet available for live publishing. Use Link & QR code only to publish today.',
+  approval_required:
+    'Not yet available for live publishing. Use Link & QR code only to publish today.',
 }
 
 const PERMISSION_OPTIONS = [
   {
     name: 'allow_uploads',
     label: 'Allow guest uploads',
-    description: 'Let invited guests add photos and short clips once media uploads launch.',
+    description:
+      'Let invited guests upload photos and permitted videos without an account (Free plan: 30 photos, 0 videos).',
   },
   {
     name: 'allow_downloads',
@@ -97,7 +99,8 @@ const PERMISSION_OPTIONS = [
   {
     name: 'allow_likes',
     label: 'Allow photo likes',
-    description: 'Let guests highlight favourite moments across the album.',
+    description:
+      'Saved as a preference — likes and favourites are not yet active on live albums.',
   },
   {
     name: 'require_approval',
@@ -856,8 +859,8 @@ export function CreateEventPage() {
                   <div>
                     <p className="text-sm font-medium text-ink">Event theme colour</p>
                     <p className="mt-1 text-xs text-ink-tertiary">
-                      Accent colour preview only — saving custom theme colours requires a future
-                      database column and is not saved with your event yet.
+                      Accent colour preview only — custom theme colours are not saved with your
+                      event yet.
                     </p>
                   </div>
 
@@ -1221,7 +1224,7 @@ export function CreateEventPage() {
                 </p>
                 <p className="mt-1.5">
                   {isPublished
-                    ? 'Your URL slug remains permanently locked so printed QR codes stay valid. Production guest photo and video uploading launches in upcoming modules.'
+                    ? 'Your URL slug remains permanently locked so printed QR codes stay valid. Guests can join and upload according to your settings and plan limits.'
                     : 'Drafts remain private until you publish. On Step 3 you can review settings and publish to activate your sharing link and QR code.'}
                 </p>
               </div>

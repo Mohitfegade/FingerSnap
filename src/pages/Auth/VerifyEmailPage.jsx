@@ -124,8 +124,8 @@ export function VerifyEmailPage() {
             <div className="flex items-start gap-2.5 text-sm text-ink">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
               <p className="leading-relaxed">
-                Verification succeeded. Continue to your organiser dashboard to create and save
-                cloud event drafts.
+                Verification succeeded. Continue to your organiser dashboard to create and publish
+                event albums.
               </p>
             </div>
             <Link to={returnTo} className="inline-block">

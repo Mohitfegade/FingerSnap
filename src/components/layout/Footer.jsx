@@ -9,7 +9,7 @@ const PRODUCT_LINKS = [
   { label: 'Features', sectionId: 'features' },
   { label: 'Pricing', to: ROUTES.pricing },
   { label: 'Live demo', to: ROUTES.demo },
-  { label: 'Create event draft', to: ROUTES.createEvent },
+  { label: 'Create event', to: ROUTES.createEvent },
 ]
 
 const USE_CASE_LINKS = [
@@ -176,7 +176,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-tertiary sm:flex-row sm:items-center sm:justify-between">
           <p>© {CURRENT_YEAR} FingerSnap. All rights reserved.</p>
-          <p>Demo gallery runs locally; organiser accounts connect via Supabase.</p>
+          <p>Demo gallery runs locally; live events, accounts, and cloud uploads run on Supabase.</p>
         </div>
       </Container>
     </footer>

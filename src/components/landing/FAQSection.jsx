@@ -12,11 +12,10 @@ export function FAQSection() {
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-[0.08em] text-primary uppercase">FAQ</p>
             <h2 className="mt-3 font-[var(--font-heading)] text-[clamp(1.85rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.03em] text-ink">
-              Straight answers before you launch an album.
+              Straight answers before you create an album.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.9375rem]">
-              Everything below reflects our current demo build and planned launch capabilities
-              honestly.
+              Everything below reflects what is live today and what is not yet available.
             </p>
             <Link
               to={ROUTES.contact}

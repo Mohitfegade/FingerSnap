@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Calendar, MapPin, Upload, Users } from 'lucide-react'
+import { useQueryClient } from '@tanstack/react-query'
+import { Calendar, MapPin, Users } from 'lucide-react'
 import { EventUnavailableState } from '@/components/public/EventUnavailableState'
 import { GuestAlbumShell } from '@/components/public/GuestAlbumShell'
 import { GuestIdentityMenu } from '@/components/public/GuestIdentityMenu'
@@ -12,7 +13,7 @@ import { Container } from '@/components/ui/Container'
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton'
 import { useAuth } from '@/hooks/useAuth'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { useEventUsage } from '@/hooks/useEventMedia'
+import { mediaKeys, useEventUsage } from '@/hooks/useEventMedia'
 import { useEventMembership, useParticipantCount } from '@/hooks/useEventMembership'
 import { usePublicEvent } from '@/hooks/useEvents'
 import { useJoinEvent, useLeaveEvent, useUpdateGuestName } from '@/hooks/useJoinEvent'
@@ -112,8 +113,9 @@ function PublicEventSkeleton() {
 
 export function PublicEventPage() {
   const { slug } = useParams()
+  const queryClient = useQueryClient()
   const isOnline = useOnlineStatus()
-  const { hasAnySession, isAuthLoading } = useAuth()
+  const { user, hasAnySession, isAuthLoading } = useAuth()
   const { addToast } = useToast()
 
   const { data: event, isLoading, isError, error, refetch } = usePublicEvent(slug)
@@ -232,10 +234,13 @@ export function PublicEventPage() {
   }, [addToast, leaveMutation])
 
   const handleUploadComplete = useCallback(() => {
+    const scopeUserId = user?.id || 'anon'
+    queryClient.invalidateQueries({ queryKey: mediaKeys.galleryPrefix(slug, scopeUserId) })
+    queryClient.invalidateQueries({ queryKey: mediaKeys.myUploadsPrefix(slug, scopeUserId) })
     if (typeof usageQuery?.refetch === 'function') {
       usageQuery.refetch()
     }
-  }, [usageQuery])
+  }, [queryClient, slug, usageQuery, user?.id])
 
   if (!event && !isOnline) {
     return <EventUnavailableState variant="offline" onRetry={handleRetry} />
@@ -273,10 +278,6 @@ export function PublicEventPage() {
       ? '1 joined'
       : `${participantCount} joined`
     : ''
-
-  const canUploadFromBar =
-    !isModule06Missing && ((isActiveMember && Boolean(event.allow_uploads)) || isOwnerPreview)
-  const uploadButtonLabel = allowVideos ? 'Upload photos & videos' : 'Upload photos'
 
   return (
     <div id="public-event-top" className="flex-1 bg-bg scroll-mt-16">
@@ -344,39 +345,18 @@ export function PublicEventPage() {
             {isMembershipLoading ? (
               <LoadingSkeleton className="h-9 w-28 rounded-full" />
             ) : isActiveMember ? (
-              <>
-                {canUploadFromBar ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    onClick={handleRequestUpload}
-                    className="hidden sm:inline-flex"
-                  >
-                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{uploadButtonLabel}</span>
-                  </Button>
-                ) : null}
-                <GuestIdentityMenu
-                  eventTitle={event.title}
-                  membership={membership}
-                  onUpdateName={handleUpdateName}
-                  onLeave={handleLeave}
-                  isUpdating={updateNameMutation.isPending}
-                  isLeaving={leaveMutation.isPending}
-                />
-              </>
+              <GuestIdentityMenu
+                eventTitle={event.title}
+                membership={membership}
+                onUpdateName={handleUpdateName}
+                onLeave={handleLeave}
+                isUpdating={updateNameMutation.isPending}
+                isLeaving={leaveMutation.isPending}
+              />
             ) : isOwnerPreview ? (
-              <>
-                {canUploadFromBar ? (
-                  <Button type="button" size="sm" onClick={handleRequestUpload}>
-                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{uploadButtonLabel}</span>
-                  </Button>
-                ) : null}
-                <Badge variant="primary" className="px-3 py-1 text-xs font-medium">
-                  Organiser preview
-                </Badge>
-              </>
+              <Badge variant="primary" className="px-3 py-1 text-xs font-medium">
+                Organiser preview
+              </Badge>
             ) : isRemoved ? (
               <Badge variant="neutral" className="px-3 py-1 text-xs font-medium text-ink-secondary">
                 Restricted

@@ -21,7 +21,10 @@ import { mapAuthError } from '@/utils/authErrors'
 import { getSafeReturnPath } from '@/utils/safeRedirect'
 
 export function SignupPage() {
-  useDocumentTitle('Create account', 'Create a FingerSnap organiser account to build and save event drafts.')
+  useDocumentTitle(
+    'Create account',
+    'Create a FingerSnap organiser account to create, publish, and manage event albums.',
+  )
 
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -101,7 +104,7 @@ export function SignupPage() {
   return (
     <AuthLayout
       title="Create your organiser account"
-      subtitle="Build event drafts, save them to the cloud, and get ready for launch."
+      subtitle="Create events, publish QR-shared galleries, and collect photos and videos from every guest."
       image={IMAGES.weddingHaldi2}
       imageAlt="Friends tossing yellow marigold petals over a laughing couple during an outdoor haldi ceremony"
       footer={
