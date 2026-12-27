@@ -16,9 +16,6 @@ import { formatRelativeTime, getInitials } from '@/utils/formatters'
 import { formatBytes } from '@/utils/mediaValidation'
 
 function buildDownloadFilename(item) {
-  if (typeof item?.original_filename === 'string' && item.original_filename.trim()) {
-    return item.original_filename.trim()
-  }
   const mime = String(item?.mime_type || '').toLowerCase()
   const extMap = {
     'image/jpeg': 'jpg',
@@ -30,6 +27,11 @@ function buildDownloadFilename(item) {
   }
   const fallbackExt = item?.media_type === 'video' ? 'mp4' : 'jpg'
   const ext = extMap[mime] || fallbackExt
+  if (typeof item?.original_filename === 'string' && item.original_filename.trim()) {
+    const cleaned = item.original_filename.trim()
+    const base = cleaned.replace(/\.[^./\\]+$/, '') || cleaned
+    return `${base}.${ext}`
+  }
   const shortId = String(item?.id || 'media').slice(0, 8)
   return `fingersnap-${shortId}.${ext}`
 }

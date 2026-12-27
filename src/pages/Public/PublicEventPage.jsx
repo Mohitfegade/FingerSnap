@@ -268,7 +268,7 @@ export function PublicEventPage() {
 
   const categoryLabel = getCategoryLabel(event.event_type)
   const formattedDate = event.event_date ? formatEventDate(event.event_date) : ''
-  const showCoverImage = Boolean(cover?.src) && failedCoverSrc !== cover.src
+  const showCoverImage = Boolean(cover?.src) && !cover?.isLoading && failedCoverSrc !== cover.src
   const description = typeof event.description === 'string' ? event.description.trim() : ''
 
   const hasParticipantCount =

@@ -20,7 +20,7 @@ export function EventCoverImage({
   const displaySrc = shouldUseFallback ? fallbackPreset.src : src || fallbackPreset.src
   const displayAlt = alt !== undefined ? alt : shouldUseFallback ? fallbackPreset.alt : resolvedAlt
 
-  if (isLoading && !src) {
+  if (isLoading) {
     return (
       <div
         aria-hidden="true"

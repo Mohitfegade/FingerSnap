@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Download,
   Film,
-  Heart,
   ImageIcon,
   Info,
   Loader2,
@@ -99,7 +98,6 @@ export function GuestAlbumShell({
   const allowUploads = event?.allow_uploads === true
   const hasUploadsFlag = typeof event?.allow_uploads === 'boolean'
   const allowDownloads = event?.allow_downloads === true
-  const allowLikes = event?.allow_likes === true
 
   const membershipStatus = membership?.membership_status || null
   const isActiveMember = membershipStatus === 'active'
@@ -217,7 +215,6 @@ export function GuestAlbumShell({
         : { id: 'uploads', icon: Lock, label: 'Uploads disabled' }
       : null,
     allowDownloads ? { id: 'downloads', icon: Download, label: 'Downloads enabled' } : null,
-    allowLikes ? { id: 'likes', icon: Heart, label: 'Likes enabled' } : null,
   ].filter(Boolean)
 
   const storageUsed = Number(usage?.storage_used_bytes || 0)

@@ -25,7 +25,7 @@ import { formatEventDate } from '@/utils/formatters'
 const PERMISSION_SUMMARIES = [
   { key: 'allow_uploads', label: 'Uploads', onLabel: 'On', offLabel: 'Off' },
   { key: 'allow_downloads', label: 'Downloads', onLabel: 'On', offLabel: 'Off' },
-  { key: 'allow_likes', label: 'Likes', onLabel: 'On', offLabel: 'Off' },
+  { key: 'allow_likes', label: 'Likes', onLabel: 'Saved (not yet live)', offLabel: 'Off' },
   { key: 'require_approval', label: 'Approval', onLabel: 'Required', offLabel: 'Off' },
 ]
 
