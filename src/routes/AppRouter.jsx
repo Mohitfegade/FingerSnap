@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton'
 import { ROUTES } from '@/constants/routes'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { MainLayout } from '@/layouts/MainLayout'
 import { PublicEventLayout } from '@/layouts/PublicEventLayout'
@@ -65,6 +66,7 @@ function DashboardPageFallback() {
 }
 
 function NotFoundPage() {
+  useDocumentTitle('Page not found', 'The page you opened could not be found on FingerSnap.')
   return (
     <Container className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
       <p className="text-xs font-semibold tracking-[0.08em] text-primary uppercase">404</p>
@@ -72,7 +74,7 @@ function NotFoundPage() {
         Page not found
       </h1>
       <p className="mt-2 max-w-sm text-sm text-ink-secondary">
-        The link you opened doesn’t exist in this build.
+        The page you opened doesn’t exist or may have been moved.
       </p>
       <div className="mt-6 flex gap-3">
         <Link to={ROUTES.home}>

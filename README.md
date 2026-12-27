@@ -212,6 +212,8 @@ Apply the version-controlled SQL migrations in order inside **Supabase Dashboard
 2. `supabase/migrations/20261226000002_module04_event_publishing.sql` — Event lifecycle RPCs, immutable slug/ownership guards, and narrow `get_public_event` lookup.
 3. `supabase/migrations/20261226000003_module05_guest_memberships.sql` — Guest membership extensions, Unicode display-name sanitization, and 8 membership/participant RPCs.
 4. `supabase/migrations/20261226000004_module06_media_storage.sql` — 3 private Storage buckets (`event-media`, `event-thumbnails`, `event-covers`), `events.plan_id`, `event_media` upload lifecycle columns, atomic quota enforcement, and 12 media/cover RPCs.
+5. `supabase/migrations/20261226000005_module06_storage_policy_fix.sql` — Lifecycle guard fix and `SECURITY DEFINER` helpers for `storage.objects` policies.
+6. `supabase/migrations/20261226000006_fix_anon_cover_policy_grant.sql` — Pre-join `anon` cover policy grant and `finalize_media_upload` column-qualification fix.
 
 Additional setup steps:
 - **Auth redirects & email verification:** See [`SUPABASE_SETUP.md`](SUPABASE_SETUP.md)
@@ -239,11 +241,10 @@ Additional setup steps:
 | Area | Status |
 | --- | --- |
 | Landing page, interactive `/demo`, branding & favicons | Implemented and verified locally |
-| Database Modules 02, 04 & 05 migrations | Applied and verified live on Supabase (`Anonymous Sign-Ins` enabled) |
-| Module 06 codebase & UI (uploads, gallery, moderation, custom covers) | Implemented; lint/build and isolated fixture UI verified |
-| Module 06 SQL migration & private Storage buckets | Authored — awaiting manual apply in Supabase SQL Editor and live end-to-end cloud upload tests |
-| Live confirmed-account end-to-end testing (signup → publish → guest join → upload → cross-browser sync) | Pending manual testing |
-| Production deployment | Not yet published |
+| Database Modules 02, 04, 05 & 06 migrations (`000001`–`000006`) | Applied and verified live on Supabase (`Anonymous Sign-Ins` enabled, 3 private Storage buckets) |
+| Module 06 codebase & UI (uploads, gallery, moderation, custom covers) | Implemented and verified live for guest photo uploads, cross-origin sharing, downloads, and custom covers |
+| Live video upload (Premium test event) & live moderation queue QA | Pending dedicated test event runs |
+| Production deployment | Preparing Vercel HTTPS deployment (Module 06.6) |
 
 ---
 

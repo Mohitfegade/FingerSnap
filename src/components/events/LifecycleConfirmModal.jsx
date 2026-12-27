@@ -38,7 +38,9 @@ const LIFECYCLE_CONFIG = {
 function formatLifecycleError(rawMessage) {
   if (!rawMessage) return ''
   if (rawMessage.includes('MODULE_04_MIGRATION_REQUIRED')) {
-    return 'This action requires the latest FingerSnap database update (Module 04 migration). Apply the migration in Supabase and try again.'
+    return import.meta.env.DEV
+      ? 'This action requires the latest FingerSnap database update (Module 04 migration). Apply the migration in Supabase and try again.'
+      : 'This event action is temporarily unavailable. Please try again in a moment.'
   }
   return rawMessage
 }

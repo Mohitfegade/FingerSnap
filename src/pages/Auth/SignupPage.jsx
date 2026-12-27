@@ -207,7 +207,7 @@ export function SignupPage() {
                 <Link
                   to={ROUTES.terms}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="font-medium text-ink underline underline-offset-2 hover:text-primary"
                 >
                   Terms of Use
@@ -216,7 +216,7 @@ export function SignupPage() {
                 <Link
                   to={ROUTES.privacy}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="font-medium text-ink underline underline-offset-2 hover:text-primary"
                 >
                   Privacy Policy

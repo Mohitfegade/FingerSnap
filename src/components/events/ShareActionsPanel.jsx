@@ -213,7 +213,7 @@ export function ShareActionsPanel({ eventTitle, shareUrl, isLocalhost = false })
           <a
             href={whatsappHref}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className={`${ACTION_LINK_BASE} border border-line bg-surface text-ink hover:border-line-strong hover:bg-bg-secondary`}
           >
             <MessageCircle className="h-4 w-4 text-success" aria-hidden="true" />

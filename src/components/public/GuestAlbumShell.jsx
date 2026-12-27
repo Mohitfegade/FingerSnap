@@ -465,14 +465,20 @@ export function GuestAlbumShell({
                 <AlertCircle className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-[var(--font-heading)] text-lg font-bold text-ink">
-                Cloud gallery awaiting setup
+                {import.meta.env.DEV ? 'Cloud gallery awaiting setup' : 'Uploads temporarily unavailable'}
               </h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-secondary">
-                Cloud photo and video uploads require the Module 06 database migration (
-                <code className="rounded bg-surface-muted px-1.5 py-0.5 text-xs">
-                  {MODULE_06_MIGRATION_FILE}
-                </code>
-                ) and private Supabase storage buckets.
+                {import.meta.env.DEV ? (
+                  <>
+                    Cloud photo and video uploads require the Module 06 database migration (
+                    <code className="rounded bg-surface-muted px-1.5 py-0.5 text-xs">
+                      {MODULE_06_MIGRATION_FILE}
+                    </code>
+                    ) and private Supabase storage buckets.
+                  </>
+                ) : (
+                  'Photo and video uploads for this event are temporarily unavailable. Please check back shortly.'
+                )}
               </p>
               <div className="mt-5">
                 <Button type="button" size="sm" disabled>

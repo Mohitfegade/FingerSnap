@@ -15,19 +15,25 @@ export function mapAuthError(error, fallback = 'Something went wrong. Please try
   const status = Number(error.status || 0)
 
   if (rawMessage.includes('supabase is not configured')) {
-    return 'Authentication backend is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.'
+    return import.meta.env.DEV
+      ? 'Authentication backend is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.'
+      : 'This service is temporarily unavailable. Please try again shortly.'
   }
   if (rawCode === 'anonymous_provider_disabled' || rawMessage.includes('anonymous sign-ins are disabled')) {
-    return 'Guest access is temporarily unavailable because anonymous sign-in is not enabled yet.'
+    return 'Guest access is temporarily unavailable. Please try again later.'
   }
   if (rawCode === 'captcha_failed' || rawMessage.includes('captcha')) {
     return 'Verification check is required right now. Please refresh and try again.'
   }
   if (rawCode === 'module_05_migration_required') {
-    return 'Guest participation is not fully configured yet. Ask the site administrator to apply the Module 05 database migration.'
+    return import.meta.env.DEV
+      ? 'Guest participation is not fully configured yet. Ask the site administrator to apply the Module 05 database migration.'
+      : 'Guest participation is temporarily unavailable. Please try again shortly.'
   }
   if (rawCode === 'module_06_migration_required') {
-    return 'Cloud photo & video uploads require the Module 06 database migration and private storage buckets in Supabase.'
+    return import.meta.env.DEV
+      ? 'Cloud photo & video uploads require the Module 06 database migration and private storage buckets in Supabase.'
+      : 'Photo and video uploads are temporarily unavailable. Please try again shortly.'
   }
   if (rawMessage.includes('photo limit') || rawMessage.includes('video limit') || rawMessage.includes('storage quota')) {
     return error.message
@@ -84,6 +90,13 @@ export function mapAuthError(error, fallback = 'Something went wrong. Please try
     return 'Too many requests in a short time. Please wait a minute before trying again.'
   }
   if (
+    rawCode === 'pkce_code_verifier_not_found' ||
+    rawMessage.includes('code verifier') ||
+    rawMessage.includes('both auth code and code verifier')
+  ) {
+    return 'Open this link in the same browser where you requested it, or request a new email link.'
+  }
+  if (
     rawCode === 'otp_expired' ||
     rawMessage.includes('expired') ||
     rawMessage.includes('invalid or has expired')
@@ -94,10 +107,10 @@ export function mapAuthError(error, fallback = 'Something went wrong. Please try
     rawCode === 'validation_failed' &&
     rawMessage.includes('provider is not enabled')
   ) {
-    return 'Google sign-in is not enabled on this Supabase project yet. Use email and password or complete the OAuth setup.'
+    return 'Google sign-in is not enabled right now. Please continue with email and password.'
   }
   if (rawMessage.includes('unsupported provider') || rawMessage.includes('provider is not enabled')) {
-    return 'Google sign-in is not configured in Supabase yet. Complete the Google OAuth steps in SUPABASE_SETUP.md.'
+    return 'Google sign-in is not available right now. Please continue with email and password.'
   }
   if (rawMessage.includes('access_denied') || rawMessage.includes('cancelled') || rawMessage.includes('canceled')) {
     return 'Sign-in was cancelled before completion. You can try again whenever you are ready.'

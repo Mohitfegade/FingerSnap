@@ -424,7 +424,9 @@ export function CreateEventPage() {
             variant: 'warning',
             title: 'Draft saved, custom cover not uploaded',
             description: missingMigration
-              ? `Apply the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) in Supabase to upload custom covers. Your draft is safely saved with a preset cover.`
+              ? import.meta.env.DEV
+                ? `Apply the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) in Supabase to upload custom covers. Your draft is safely saved with a preset cover.`
+                : 'Custom cover uploads are temporarily unavailable. Your draft is safely saved with a preset cover.'
               : mapAuthError(
                   coverErr,
                   'Your draft was saved with a preset cover. Open Step 2 to retry uploading your custom cover.',

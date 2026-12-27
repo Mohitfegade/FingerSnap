@@ -24,6 +24,7 @@ export function ResetPasswordPage() {
     session,
     isConfigured,
     isInitializing,
+    isPermanentUser,
     isRecoverySession,
     updatePassword,
     clearRecoveryFlag,
@@ -58,7 +59,7 @@ export function ResetPasswordPage() {
 
   const passwordValue = useWatch({ control, name: 'password' }) || ''
 
-  const hasValidSession = Boolean(session && (isRecoverySession || !hashError))
+  const hasValidSession = Boolean(session && isPermanentUser && isRecoverySession)
 
   const onSubmit = async (values) => {
     if (!isConfigured || !hasValidSession || isSubmitting) return

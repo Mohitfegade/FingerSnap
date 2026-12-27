@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { getPublicOrigin } from '@/utils/eventUrls'
 
 const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim()
 const rawPublishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '').trim()
@@ -19,10 +20,7 @@ export const SUPABASE_CONFIG = {
 }
 
 export function getAppOrigin() {
-  const configured = (import.meta.env.VITE_APP_URL || '').trim().replace(/\/+$/, '')
-  if (/^https?:\/\/.+/.test(configured)) return configured
-  if (typeof window !== 'undefined' && window.location?.origin) return window.location.origin
-  return 'http://localhost:5173'
+  return getPublicOrigin().origin
 }
 
 export function isBackendConfigured() {
@@ -42,7 +40,9 @@ export function getBackendStatus() {
       configured: false,
       mode: 'unconfigured',
       missing,
-      message: `Supabase is not configured. Missing ${missing.join(' and ')} in .env.local.`,
+      message: import.meta.env.DEV
+        ? `Supabase is not configured. Missing ${missing.join(' and ')} in .env.local.`
+        : 'Account services are temporarily unavailable.',
     }
   }
   return {

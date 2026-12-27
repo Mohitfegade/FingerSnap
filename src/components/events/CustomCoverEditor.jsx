@@ -284,7 +284,9 @@ export function CustomCoverEditor({
       if (isMigrationRequiredError(err)) {
         setMigrationMissing(true)
         setActionError(
-          `Custom cover uploads require the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) and private storage bucket (${STORAGE_BUCKETS.covers}) in Supabase. You can keep using all 9 built-in presets below.`,
+          import.meta.env.DEV
+            ? `Custom cover uploads require the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) and private storage bucket (${STORAGE_BUCKETS.covers}) in Supabase. You can keep using all 9 built-in presets below.`
+            : 'Custom cover uploads are temporarily unavailable. You can keep using all 9 built-in cover presets below.',
         )
       } else {
         setActionError(
@@ -331,7 +333,9 @@ export function CustomCoverEditor({
         if (isMigrationRequiredError(err)) {
           setMigrationMissing(true)
           setActionError(
-            `Updating custom covers requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}). You can still choose a preset when saving this event.`,
+            import.meta.env.DEV
+              ? `Updating custom covers requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}). You can still choose a preset when saving this event.`
+              : 'Custom cover updates are temporarily unavailable. You can still choose a preset cover when saving this event.',
           )
         } else {
           setActionError(mapAuthError(err, 'Could not remove the custom cover. Please try again.'))
@@ -656,7 +660,9 @@ export function CustomCoverEditor({
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
             <p className="leading-relaxed">
               {actionError ||
-                `Custom cover uploads require the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) in Supabase. Built-in presets remain fully usable below.`}
+                (import.meta.env.DEV
+                  ? `Custom cover uploads require the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) in Supabase. Built-in presets remain fully usable below.`
+                  : 'Custom cover uploads are temporarily unavailable. Built-in cover presets remain available below.')}
             </p>
           </div>
         ) : validationError || actionError ? (

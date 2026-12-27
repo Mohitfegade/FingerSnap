@@ -42,7 +42,7 @@ export function GoogleAuthButton({ onClick, disabled, loading, label = 'Continue
       </Button>
       {!configured ? (
         <p className="text-center text-[11px] text-ink-tertiary">
-          Google sign-in is disabled until Google OAuth is configured in SUPABASE_SETUP.md.
+          Google sign-in is not available yet. Continue with email instead.
         </p>
       ) : null}
     </div>

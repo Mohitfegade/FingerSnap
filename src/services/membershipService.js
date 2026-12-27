@@ -29,7 +29,9 @@ function normalizeRpcError(error) {
 
   if (isMissingFunction) {
     const wrapped = new Error(
-      `Event membership requires the Module 05 database migration (${MODULE_05_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`,
+      import.meta.env.DEV
+        ? `Event membership requires the Module 05 database migration (${MODULE_05_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`
+        : 'Guest joining is temporarily unavailable. Please try again shortly.',
     )
     wrapped.code = 'MODULE_05_MIGRATION_REQUIRED'
     wrapped.originalCode = code

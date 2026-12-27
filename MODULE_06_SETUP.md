@@ -1,22 +1,25 @@
 # FingerSnap — Module 06 Setup Guide (Cloud Media Storage & Uploads)
 
-> Applies to `supabase/migrations/20261226000004_module06_media_storage.sql`.
-> Prerequisite migrations (both verified **LIVE** on Supabase):
+> Applies to Module 06 migrations applied in order:
+> - `supabase/migrations/20261226000004_module06_media_storage.sql`
+> - `supabase/migrations/20261226000005_module06_storage_policy_fix.sql`
+> - `supabase/migrations/20261226000006_fix_anon_cover_policy_grant.sql`
+>
+> Prerequisite migrations (all verified **LIVE** on Supabase):
 > - `20261226000001_module02_initial_schema.sql`
 > - `20261226000002_module04_event_publishing.sql`
 > - `20261226000003_module05_guest_memberships.sql` (and **Anonymous Sign-Ins** enabled — verified `true`)
 
 ---
 
-## 1. Apply the Module 06 SQL Migration
+## 1. Apply the Module 06 SQL Migrations
 
 1. Open your **Supabase Dashboard** → **SQL Editor** → **New query**.
-2. Paste the full contents of [`supabase/migrations/20261226000004_module06_media_storage.sql`](supabase/migrations/20261226000004_module06_media_storage.sql).
-3. Run the query. It is **non-destructive** and idempotent:
-   - Creates/configures 3 **private** Storage buckets (`public = false`).
-   - Adds `events.plan_id` (default `'free'`, immutable to client updates).
-   - Adds `original_filename`, `original_file_size`, `upload_status`, unique `storage_path`, and composite indexes to `public.event_media`.
-   - Installs 12 least-privilege `SECURITY DEFINER` RPCs and `storage.objects` RLS policies.
+2. Run [`supabase/migrations/20261226000004_module06_media_storage.sql`](supabase/migrations/20261226000004_module06_media_storage.sql), then [`supabase/migrations/20261226000005_module06_storage_policy_fix.sql`](supabase/migrations/20261226000005_module06_storage_policy_fix.sql), then [`supabase/migrations/20261226000006_fix_anon_cover_policy_grant.sql`](supabase/migrations/20261226000006_fix_anon_cover_policy_grant.sql) in exact order.
+3. All three are **non-destructive**:
+   - `000004`: Creates/configures 3 **private** Storage buckets (`public = false`), adds `events.plan_id` (default `'free'`, immutable to client updates), extends `public.event_media`, and installs 12 least-privilege `SECURITY DEFINER` RPCs and `storage.objects` RLS policies.
+   - `000005`: Aligns `protect_event_immutable_columns()` lifecycle session flags and replaces inline `storage.objects` subqueries with `SECURITY DEFINER` helpers.
+   - `000006`: Grants `anon` execute on `is_event_owner_by_object_name` (returns `false` for `anon`) for pre-join custom covers and qualifies `finalize_media_upload` RHS columns with `v_row.*` to eliminate PostgreSQL `42702`.
 
 ### Verify Migration & Buckets
 

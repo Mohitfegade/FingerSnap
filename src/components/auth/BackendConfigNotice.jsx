@@ -19,22 +19,32 @@ export function BackendConfigNotice({ className, compact = false }) {
       <div className="flex items-start gap-2.5">
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
         <div className="space-y-1.5">
-          <p className="font-semibold text-ink">Supabase environment not configured</p>
+          <p className="font-semibold text-ink">
+            {import.meta.env.DEV
+              ? 'Supabase environment not configured'
+              : 'Account services temporarily unavailable'}
+          </p>
           <p className="text-ink-secondary">
-            Authentication and cloud drafts require{' '}
-            <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
-              VITE_SUPABASE_URL
-            </code>{' '}
-            and{' '}
-            <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
-              VITE_SUPABASE_PUBLISHABLE_KEY
-            </code>{' '}
-            in{' '}
-            <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
-              .env.local
-            </code>
-            . See <span className="font-medium text-ink">SUPABASE_SETUP.md</span> for exact setup
-            steps.
+            {import.meta.env.DEV ? (
+              <>
+                Authentication and cloud drafts require{' '}
+                <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
+                  VITE_SUPABASE_URL
+                </code>{' '}
+                and{' '}
+                <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
+                  VITE_SUPABASE_PUBLISHABLE_KEY
+                </code>{' '}
+                in{' '}
+                <code className="rounded bg-surface/80 px-1 py-0.5 font-mono text-[11px] text-ink">
+                  .env.local
+                </code>
+                . See <span className="font-medium text-ink">SUPABASE_SETUP.md</span> for exact
+                setup steps.
+              </>
+            ) : (
+              'Sign-in and cloud event management are temporarily unavailable. Please check back shortly.'
+            )}
           </p>
           {!compact ? (
             <p className="text-ink-secondary">

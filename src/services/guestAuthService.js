@@ -17,7 +17,9 @@ const KNOWN_SAFE_GUEST_CODES = new Set([
 
 function createUnconfiguredError() {
   const error = new Error(
-    'Authentication backend is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.',
+    import.meta.env.DEV
+      ? 'Authentication backend is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.'
+      : 'Guest access is temporarily unavailable. Please try again shortly.',
   )
   error.code = 'SUPABASE_UNCONFIGURED'
   return error

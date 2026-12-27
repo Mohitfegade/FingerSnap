@@ -65,7 +65,9 @@ function normalizeRpcError(error) {
 
   if (isMissingFunction) {
     const wrapped = new Error(
-      `Cloud media storage requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`,
+      import.meta.env.DEV
+        ? `Cloud media storage requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`
+        : 'Cloud media storage is temporarily unavailable. Please try again shortly.',
     )
     wrapped.code = 'MODULE_06_MIGRATION_REQUIRED'
     wrapped.originalCode = code

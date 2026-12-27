@@ -40,11 +40,15 @@ export function isLoopbackHost(urlOrOrigin) {
 
 export function getPublicOrigin() {
   const configuredOrigin = parseHttpOrigin(import.meta.env.VITE_APP_URL)
-  if (configuredOrigin) {
+  const configuredIsLoopback = configuredOrigin ? isLoopbackHost(configuredOrigin) : false
+
+  // Ignore loopback VITE_APP_URL in production builds so a stray localhost build var
+  // can never poison auth redirects, public event links, or printed QR codes.
+  if (configuredOrigin && !(import.meta.env.PROD && configuredIsLoopback)) {
     return {
       origin: configuredOrigin,
       isConfiguredOrigin: true,
-      isLocalhost: isLoopbackHost(configuredOrigin),
+      isLocalhost: configuredIsLoopback,
     }
   }
 

@@ -6,6 +6,7 @@ import { AuthLoadingScreen } from '@/components/auth/AuthLoadingScreen'
 import { ROUTES } from '@/constants/routes'
 import { IMAGES } from '@/data/mediaAssets'
 import { exchangeAuthCodeForSession } from '@/services/authService'
+import { isAnonymousUser } from '@/services/guestAuthService'
 import { isBackendConfigured, supabase } from '@/services/supabaseClient'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { mapAuthError } from '@/utils/authErrors'
@@ -25,7 +26,9 @@ export function AuthCallbackPage() {
       if (!isBackendConfigured() || !supabase) {
         if (active) {
           setErrorMessage(
-            'Supabase is not configured in .env.local yet. Complete SUPABASE_SETUP.md to enable callbacks.',
+            import.meta.env.DEV
+              ? 'Supabase is not configured in .env.local yet. Complete SUPABASE_SETUP.md to enable callbacks.'
+              : 'Sign-in is temporarily unavailable. Please try again later.',
           )
         }
         return
@@ -48,6 +51,19 @@ export function AuthCallbackPage() {
       }
 
       try {
+        // Wait for Supabase client initialization first because `detectSessionInUrl: true`
+        // auto-exchanges PKCE `?code=...` params and removes the verifier before mount.
+        const {
+          data: { session },
+        } = await supabase.auth.getSession()
+
+        if (session && !isAnonymousUser(session.user)) {
+          if (active) {
+            navigate(returnTo, { replace: true })
+          }
+          return
+        }
+
         const code = searchParams.get('code')
         if (code) {
           await exchangeAuthCodeForSession(code)
@@ -56,10 +72,6 @@ export function AuthCallbackPage() {
           }
           return
         }
-
-        const {
-          data: { session },
-        } = await supabase.auth.getSession()
 
         if (session) {
           if (active) {

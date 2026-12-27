@@ -76,7 +76,9 @@ function isMigrationRequiredError(error) {
 
 function getMediaErrorMessage(error, fallback) {
   if (isMigrationRequiredError(error)) {
-    return `Media management requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) and private storage buckets (${STORAGE_BUCKETS.media}, ${STORAGE_BUCKETS.thumbnails}, ${STORAGE_BUCKETS.covers}) in Supabase.`
+    return import.meta.env.DEV
+      ? `Media management requires the Module 06 database migration (${MODULE_06_MIGRATION_FILE}) and private storage buckets (${STORAGE_BUCKETS.media}, ${STORAGE_BUCKETS.thumbnails}, ${STORAGE_BUCKETS.covers}) in Supabase.`
+      : 'Media management is temporarily unavailable. Please try again shortly.'
   }
   return mapAuthError(error, fallback)
 }
@@ -484,11 +486,17 @@ export function EventMediaPage() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="text-sm font-bold text-ink">Module 06 database migration required</p>
+              <p className="text-sm font-bold text-ink">
+                {import.meta.env.DEV
+                  ? 'Module 06 database migration required'
+                  : 'Media storage temporarily unavailable'}
+              </p>
               <p className="text-xs leading-relaxed text-ink-secondary">
                 {getMediaErrorMessage(
                   mediaError || usageError,
-                  'Apply the Module 06 SQL migration and create the private storage buckets in Supabase to enable live media management.',
+                  import.meta.env.DEV
+                    ? 'Apply the Module 06 SQL migration and create the private storage buckets in Supabase to enable live media management.'
+                    : 'Please refresh and try again shortly.',
                 )}
               </p>
             </div>

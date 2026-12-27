@@ -32,7 +32,9 @@ const PERMISSION_SUMMARIES = [
 function formatPublishErrorMessage(rawMessage) {
   if (!rawMessage) return ''
   if (rawMessage.includes('MODULE_04_MIGRATION_REQUIRED')) {
-    return 'Publishing requires the latest FingerSnap database update (Module 04 migration). Apply the migration in Supabase and try again.'
+    return import.meta.env.DEV
+      ? 'Publishing requires the latest FingerSnap database update (Module 04 migration). Apply the migration in Supabase and try again.'
+      : 'Event publishing is temporarily unavailable. Please try again in a moment.'
   }
   return rawMessage
 }

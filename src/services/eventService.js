@@ -71,7 +71,9 @@ function normalizeRpcError(error) {
 
   if (isMissingFunction) {
     const wrapped = new Error(
-      `Event publishing requires the Module 04 database migration (${MODULE_04_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`,
+      import.meta.env.DEV
+        ? `Event publishing requires the Module 04 database migration (${MODULE_04_MIGRATION_FILE}) to be applied in the Supabase SQL Editor.`
+        : 'Event publishing is temporarily unavailable. Please try again shortly.',
     )
     wrapped.code = 'MODULE_04_MIGRATION_REQUIRED'
     wrapped.originalCode = code
@@ -311,7 +313,9 @@ export async function getPublicEvent(slug) {
   }
 
   const client = requireConfiguredClient(
-    'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to load public events.',
+    import.meta.env.DEV
+      ? 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to load public events.'
+      : 'Event services are temporarily unavailable. Please try again shortly.',
   )
   const { data, error } = await client.rpc('get_public_event', { p_slug: cleaned })
   if (error) throw normalizeRpcError(error)

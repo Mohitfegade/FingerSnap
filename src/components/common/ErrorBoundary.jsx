@@ -2,6 +2,16 @@ import { Component } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
+function isChunkLoadError(error) {
+  const message = String(error?.message || '').toLowerCase()
+  return (
+    message.includes('failed to fetch dynamically imported module') ||
+    message.includes('loading chunk') ||
+    message.includes('chunkloaderror') ||
+    message.includes('importing a module script failed')
+  )
+}
+
 export class ErrorBoundary extends Component {
   constructor(props) {
     super(props)
@@ -9,9 +19,15 @@ export class ErrorBoundary extends Component {
   }
 
   static getDerivedStateFromError(error) {
+    let errorMessage = 'An unexpected error occurred. Reload the page to try again.'
+    if (isChunkLoadError(error)) {
+      errorMessage = 'A new version of FingerSnap is available. Reload the page to continue.'
+    } else if (import.meta.env.DEV && error?.message) {
+      errorMessage = error.message
+    }
     return {
       hasError: true,
-      errorMessage: error?.message || 'An unexpected rendering error occurred.',
+      errorMessage,
     }
   }
 

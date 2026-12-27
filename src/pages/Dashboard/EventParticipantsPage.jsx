@@ -92,7 +92,9 @@ function isMigrationRequiredError(error) {
 
 function getParticipantErrorMessage(error, fallback) {
   if (isMigrationRequiredError(error)) {
-    return 'Participant management requires the Module 05 database migration (20261226000003_module05_guest_memberships.sql). Ask your administrator to apply it in Supabase and then retry.'
+    return import.meta.env.DEV
+      ? 'Participant management requires the Module 05 database migration (20261226000003_module05_guest_memberships.sql). Ask your administrator to apply it in Supabase and then retry.'
+      : 'Participant management is temporarily unavailable. Please try again shortly.'
   }
   return mapAuthError(error, fallback)
 }

@@ -97,6 +97,17 @@ supabase/migrations/20261226000003_module05_guest_memberships.sql
 
 Then enable **Allow anonymous sign-ins** inside **Authentication → Sign In / Providers** in Supabase Dashboard. See [MODULE_05_SETUP.md](./MODULE_05_SETUP.md) for verification queries, CAPTCHA/Turnstile hardening, and venue Wi-Fi rate-limit notes.
 
+### Module 06 Migrations (Required for Cloud Media Storage & Uploads)
+After applying Modules 02, 04, and 05, apply these three migrations in order:
+
+```text
+supabase/migrations/20261226000004_module06_media_storage.sql
+supabase/migrations/20261226000005_module06_storage_policy_fix.sql
+supabase/migrations/20261226000006_fix_anon_cover_policy_grant.sql
+```
+
+See [MODULE_06_SETUP.md](./MODULE_06_SETUP.md) for private Storage bucket details, plan limits, and cleanup SQL.
+
 ---
 
 ## 6. Configure Email Authentication
@@ -143,10 +154,11 @@ In Supabase Dashboard → **Authentication** → **URL Configuration**:
   - Local dev: `http://localhost:5173`
   - Production: `https://<your-production-domain>`
 - **Additional Redirect URLs** (add all that apply):
-  - `http://localhost:5173/auth/callback`
-  - `http://localhost:5173/reset-password`
+  - `http://localhost:5173/**`
   - `https://<your-production-domain>/auth/callback`
+  - `https://<your-production-domain>/auth/callback**` *(required so `?returnTo=...` query parameters are allowed)*
   - `https://<your-production-domain>/reset-password`
+  - `https://<your-production-domain>/verify-email` *(optional)*
 
 ---
 
